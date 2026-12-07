@@ -45,15 +45,25 @@ public class MillerRabin {
 				.modPow(BigInteger.valueOf(q), BigInteger.valueOf(n))	// Raises a to the power of q mod n
 				.intValue(); 											// Converts the values back into Int
 		
-		if (x == 1) {
+		if (x == 1 || x == n - 1) {
 			return true; // if a^q mod n = 1, n might be prime
 		}
 
-		// Algorithm line 4
-
 
 		// Algorithm line 5
+		for (int i = 1; i < k; i++) {		 // Loop through k-1 times, squaring x each time
+			x = (int) (((long) x * x) % n);
 
+			if (x == n - 1) {
+				return true;
+			}
+
+			if (x == 1) {
+				return false;
+			}
+		}
+
+		// Since all checks passed, n is definitely composite
 		return false;
 	}
 	
@@ -100,11 +110,9 @@ public class MillerRabin {
 	}
 	
 	public static void main(String[] args) {
-		System.out.println(millerRabin(1));
-		System.out.println(millerRabin(2));
-		System.out.println(millerRabin(3));
-		System.out.println(millerRabin(4));
-		System.out.println(millerRabin(5));
+		for (int i = 1; i < 26; i++) {
+			System.out.println(i + " is prime? " + isProbablyPrime(i, 0.99));
+		}
 	}
 	
 }
