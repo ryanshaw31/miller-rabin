@@ -1,5 +1,7 @@
+import java.util.Random;
+
 /**
- * Put your names here
+ * Ryan Shaw, Hayden Seiberlich, and Christian Torrazo
  */
 public class MillerRabin {
 	
@@ -11,6 +13,42 @@ public class MillerRabin {
     * @param n the number to test for primality.
 	*/
 	public static boolean millerRabin(int n) {
+		
+		// Cases where numbers cannot be prime
+		if (n < 2) {
+			return false;
+		}
+
+		if (n == 2 || n == 3) {
+			return true;
+		}
+
+		if ((n & 1) == 0) {
+			return false;
+		}
+
+		// Algorithm line 1
+		int k = 0;
+		int q = n - 1;
+
+		while ((q & 1) == 0) {
+			q >>= 1;
+			k++;
+		}
+
+		// Algorithm line 2
+		java.util.Random random = new java.util.Random();
+		int a = random.nextInt(n - 3) + 2;
+
+		// Algorithm line 3
+
+
+		// Algorithm line 4
+
+
+		// Algorithm line 5
+		
+
 		return false;
 	}
 	
@@ -27,7 +65,11 @@ public class MillerRabin {
 	}
 	
 	public static void main(String[] args) {
-		// Write some code here to test that your functions work.
+		System.out.println(millerRabin(1));
+		System.out.println(millerRabin(2));
+		System.out.println(millerRabin(3));
+		System.out.println(millerRabin(4));
+		System.out.println(millerRabin(5));
 	}
 	
 }
