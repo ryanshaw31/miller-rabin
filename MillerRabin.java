@@ -13,7 +13,6 @@ public class MillerRabin {
     * @param n the number to test for primality.
 	*/
 	public static boolean millerRabin(int n) {
-		
 		// Cases where numbers cannot be prime
 		if (n < 2) {
 			return false;
@@ -47,7 +46,6 @@ public class MillerRabin {
 
 
 		// Algorithm line 5
-		
 
 		return false;
 	}
@@ -61,7 +59,37 @@ public class MillerRabin {
 	* @param p target probability.
 	*/
 	public static boolean isProbablyPrime(int n, double p) {
-		return false;
+		// Handle all edge cases right away
+		if (n <= 1 || n == 4) {
+			return false;
+		}
+		if (n <= 3) {
+			return true;
+		}
+		if (n % 2 == 0) {
+			return false;
+		}
+
+		// Edge case for probability bounds
+		if (p <= 0) {
+			return true;
+		}
+		if (p >= 1) {
+			p = 0.99999999999999999; // Ensure this isn't 1 so we don't end up with log 0 please
+		}
+
+		// Calculate necessary iterations of k
+		int k = (int) Math.ceil(Math.log(1.0 - p) / Math.log(0.25));
+		k = Math.max(1, k); // This guarantees at least 1 round runs
+
+		//Run MillerRabin k times. If any round fails, this is definitely a composite number.
+		for (int i = 0; i < k; i++) {
+			if (!millerRabin(n)) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 	
 	public static void main(String[] args) {
