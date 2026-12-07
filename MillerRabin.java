@@ -1,4 +1,3 @@
-import java.math.BigInteger;
 import java.util.Random;
 
 /**
@@ -41,10 +40,8 @@ public class MillerRabin {
 		int a = random.nextInt(n - 3) + 2;
 
 		// Algorithm line 3
-		int x = BigInteger.valueOf(a)                                  	// Converts a to a Big Integer
-				.modPow(BigInteger.valueOf(q), BigInteger.valueOf(n))	// Raises a to the power of q mod n
-				.intValue(); 											// Converts the values back into Int
-		
+		long x = modPow(a, q, n); 	// Calculates a^q mod n without BigInteger
+
 		if (x == 1 || x == n - 1) {
 			return true; // if a^q mod n = 1, n might be prime
 		}
@@ -107,6 +104,21 @@ public class MillerRabin {
 		}
 
 		return true;
+	}
+
+	private static long modPow(long base, long exp, int mod) {
+		long result = 1;
+		base = base % mod;
+
+		while (exp > 0) {
+			if ((exp & 1) == 1) {
+				result = (result * base) % mod;
+			}
+			exp >>= 1;
+			base = (base * base) % mod;
+		}
+
+		return result;
 	}
 	
 	public static void main(String[] args) {
